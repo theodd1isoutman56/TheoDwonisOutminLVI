@@ -10,10 +10,22 @@ const app=new App({
     
     app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
-            await say(`<@${event.user}> has joined us. Greetings! Fret not!, you're in safe hands. dm @theodd1isoutman56 if you need anything. I hope you enjoy your stay here! :DD`);
+            await say(`<@${event.user}> has joined us. Greetings! Fret not, you're in safe hands. dm @theodd1isoutman56 if you need anything. I hope you enjoy your stay here! :DD`);
         }
     });
+    
+    app.message('bill cipher', async ({message, say}) => {
 
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+
+            await say(`PSST <@${message.user}>, KEEP YOUR VOICE DOWN!! You're gonna blow my cover.`);
+        }
+        });
 
     await app.start(process.env.PORT || 3000);
     app.logger.info('this slack bot is running, you better go catch it! :D');
