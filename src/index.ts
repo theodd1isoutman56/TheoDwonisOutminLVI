@@ -20,6 +20,12 @@ const app=new App({
         }
     });
 
+    app.command('/coinflip', async ({ command, ack, respond }) => {
+        await ack();
+        const coin=Math.random() <0.5 ? 'heads' : 'tails';
+        await respond(`your fate is.... ${coin}!`);
+    });
+
     app.message('bill cipher', async ({message, say}) => {
 
         if (
