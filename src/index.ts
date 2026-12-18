@@ -13,7 +13,13 @@ const app=new App({
             await say(`<@${event.user}> has joined us. Greetings! Fret not, you're in safe hands. dm @theodd1isoutman56 if you need anything. I hope you enjoy your stay here! :DD`);
         }
     });
-    
+
+    app.event('member_left_channel', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`<@${event.user}> has left us... So be it. Till we meet again!`);
+        }
+    });
+
     app.message('bill cipher', async ({message, say}) => {
 
         if (
